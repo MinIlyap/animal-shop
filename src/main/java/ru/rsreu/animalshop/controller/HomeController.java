@@ -15,12 +15,14 @@ public class HomeController {
 
     @GetMapping
     public String home(Model model) {
-        List<Animal> animals = Arrays.asList(
-                new Animal("Снежок", "Кот", 15000),
-                new Animal("Кеша", "Попугай", 8000),
-                new Animal("Рио", "Ящерица", 12000),
-                new Animal("Джек", "Собака", 25000)
-        );
+        List<Animal> animals = AnimalController.getAnimals();
+
+        if (animals.isEmpty()) {
+            animals.add(new Animal("Снежок", "Кот", 15000));
+            animals.add(new Animal("Кеша", "Попугай", 8000));
+            animals.add(new Animal("Рио", "Ящерица", 12000));
+            animals.add(new Animal("Джек", "Собака", 25000));
+        }
 
         model.addAttribute("animals", animals);
 

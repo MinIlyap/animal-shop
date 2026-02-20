@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформление заказа</title>
+</head>
+<body>
+<h1>Оформить заказ на животное</h1>
+
+<form action="#" th:action="@{/order}" th:object="${orderForm}" method="post">
+    <div>
+        <label for="customerName">Ваше имя:</label>
+        <input type="text" id="customerName" th:field="*{customerName}">
+        <span th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}" style="color: red;"></span>
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" th:field="*{email}">
+        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></span>
+    </div>
+    <div>
+        <label for="quantity">Количество:</label>
+        <input type="number" id="quantity" th:field="*{quantity}" min="1">
+        <span th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}" style="color: red;"></span>
+    </div>
+    <div>
+        <button type="submit">Заказать</button>
+    </div>
+</form>
+
+<a href="/">Вернуться на главную</a>
+</body>
+</html>
