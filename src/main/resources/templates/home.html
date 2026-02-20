@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Зоомагазин</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Добро пожаловать в наш зоомагазин!</h1>
+    <h2>Список животных</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Вид</th>
+                <th>Цена (руб.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="animal : ${animals}">
+                <td th:text="${animal.name}">Имя</td>
+                <td th:text="${animal.species}">Вид</td>
+                <td th:text="${animal.price}">Цена</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${animals.isEmpty()}">
+        <p>К сожелению, сейчас нет животных на продажу.</p>
+    </div>
+</body>
+</html>
