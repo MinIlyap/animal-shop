@@ -8,5 +8,4 @@ import java.util.List;
 
 @Repository
 public interface BreedRepository extends JpaRepository<Breed, Long> {
-    List<Breed> findByCategoryId(Long categoryId);
 }

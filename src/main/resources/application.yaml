@@ -6,7 +6,6 @@ spring:
     username: user
     password: 8912
     driver-class-name: org.postgresql.Driver
-
   jpa:
     hibernate:
       ddl-auto: update

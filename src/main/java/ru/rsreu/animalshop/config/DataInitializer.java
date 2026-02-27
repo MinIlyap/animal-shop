@@ -1,5 +1,6 @@
 package ru.rsreu.animalshop.config;
 
+import lombok.AllArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import ru.rsreu.animalshop.entity.Breed;
@@ -10,14 +11,10 @@ import ru.rsreu.animalshop.repository.CategoryRepository;
 import java.util.List;
 
 @Component
+@AllArgsConstructor
 public class DataInitializer implements CommandLineRunner {
     private final CategoryRepository categoryRepository;
     private final BreedRepository breedRepository;
-
-    public DataInitializer(CategoryRepository categoryRepository, BreedRepository breedRepository) {
-        this.categoryRepository = categoryRepository;
-        this.breedRepository = breedRepository;
-    }
 
     @Override
     public void run(String... args) throws Exception {
@@ -29,7 +26,6 @@ public class DataInitializer implements CommandLineRunner {
                     new Category("Экзотика", "Рептилии и пр.")
             ));
 
-            // Создаём породы для каждой категории
             for (Category cat : categories) {
                 switch (cat.getName()) {
                     case "Коты":
