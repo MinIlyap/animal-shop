@@ -1,11 +1,12 @@
 spring:
   application:
     name: animal-shop
-  datasource:
-    url: jdbc:postgresql://localhost:5430/animal_shop
+  mongodb:
+    host: localhost
+    port: 27017
+    database: animal_shop
     username: user
     password: 8912
-    driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:

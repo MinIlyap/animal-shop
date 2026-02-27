@@ -1,18 +1,14 @@
 version: '3.8'
 
 services:
-  postgres:
-    image: postgres:latest
-    container_name: animal_shop_postgres
+  mongodb:
+    image: mongo:latest
+    container_name: animal_shop_mongodb
     environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: 8912
-      POSTGRES_DB: animal_shop
-      PGDATA: /var/lib/postgresql/data/pgdata
+      MONGO_INITDB_ROOT_USERNAME: user
+      MONGO_INITDB_ROOT_PASSWORD: 8912
+      MONGO_INITDB_DATABASE: animal_shop
     ports:
-      - "5430:5432"
+      - "27017:27017"
     volumes:
-      - ./pgdata:/var/lib/postgresql/data/pgdata
-volumes:
-  pgdata:
-    driver: local
+      - ./mongodata:/data/db
