@@ -14,54 +14,31 @@ public class DataInitializer implements CommandLineRunner {
     private final CategoryRepository categoryRepository;
     private final BreedRepository breedRepository;
 
-    public DataInitializer(CategoryRepository categoryRepository, BreedRepository breedRepository) {
+    public DataInitializer(CategoryRepository categoryRepository,
+                                BreedRepository breedRepository) {
         this.categoryRepository = categoryRepository;
         this.breedRepository = breedRepository;
     }
 
     @Override
     public void run(String... args) throws Exception {
+        System.out.println(">>> MongoDataInitializer запущен");
         if (categoryRepository.count() == 0) {
-            List<Category> categories = categoryRepository.saveAll(List.of(
-                    new Category("Коты", "Домашние кошки"),
-                    new Category("Собаки", "Домашние собаки"),
-                    new Category("Птицы", "Попугаи и другие"),
-                    new Category("Экзотика", "Рептилии и пр.")
-            ));
+            Category cats = categoryRepository.save(new Category("Коты", "Домашние кошки"));
+            Category dogs = categoryRepository.save(new Category("Собаки", "Домашние собаки"));
+            Category birds = categoryRepository.save(new Category("Птицы", "Попугаи и другие"));
+            Category exotic = categoryRepository.save(new Category("Экзотика", "Рептилии и пр."));
 
-            // Создаём породы для каждой категории
-            for (Category cat : categories) {
-                switch (cat.getName()) {
-                    case "Коты":
-                        breedRepository.saveAll(List.of(
-                                new Breed("Сиамский", cat),
-                                new Breed("Персидский", cat),
-                                new Breed("Британский", cat)
-                        ));
-                        break;
-                    case "Собаки":
-                        breedRepository.saveAll(List.of(
-                                new Breed("Лабрадор", cat),
-                                new Breed("Овчарка", cat),
-                                new Breed("Такса", cat)
-                        ));
-                        break;
-                    case "Птицы":
-                        breedRepository.saveAll(List.of(
-                                new Breed("Волнистый попугай", cat),
-                                new Breed("Какаду", cat),
-                                new Breed("Ара", cat)
-                        ));
-                        break;
-                    case "Экзотика":
-                        breedRepository.saveAll(List.of(
-                                new Breed("Бородатая агама", cat),
-                                new Breed("Королевский питон", cat),
-                                new Breed("Игуана", cat)
-                        ));
-                        break;
-                }
-            }
+            breedRepository.saveAll(List.of(
+                    new Breed("Сиамский", cats.getId()),
+                    new Breed("Персидский", cats.getId()),
+                    new Breed("Лабрадор", dogs.getId()),
+                    new Breed("Овчарка", dogs.getId()),
+                    new Breed("Волнистый попугай", birds.getId()),
+                    new Breed("Какаду", birds.getId()),
+                    new Breed("Бородатая агама", exotic.getId()),
+                    new Breed("Королевский питон", exotic.getId())
+            ));
         }
     }
 }

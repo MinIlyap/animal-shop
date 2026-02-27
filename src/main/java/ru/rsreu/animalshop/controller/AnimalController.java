@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import ru.rsreu.animalshop.entity.Animal;
 import ru.rsreu.animalshop.entity.Breed;
-import ru.rsreu.animalshop.entity.Category;
 import ru.rsreu.animalshop.entity.dto.AnimalForm;
 import ru.rsreu.animalshop.repository.AnimalRepository;
 import ru.rsreu.animalshop.repository.BreedRepository;
@@ -43,7 +42,7 @@ public class AnimalController {
         animalEntity.setName(animalForm.getName());
         animalEntity.setAge(animalForm.getAge());
         animalEntity.setPrice(animalForm.getPrice());
-        animalEntity.setBreed(breed);
+        animalEntity.setBreedId(breed.getId());
 
         animalRepo.save(animalEntity);
         return "redirect:/";

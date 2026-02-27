@@ -4,42 +4,33 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.util.List;
 
-@Entity
-@Table(name = "animals")
+@Document(collection = "animals")
 @Getter
 @NoArgsConstructor
 public class Animal {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
-    @Column(nullable = false)
     @Setter
     private String name;
 
-    @Column(nullable = false)
     @Setter
     private Integer age;
 
-    @Column(nullable = false)
     @Setter
     private double price;
 
-    @ManyToOne
-    @JoinColumn(name = "breed_id", nullable = false)
     @Setter
-    private Breed breed;
+    private String breedId;
 
-    @OneToMany(mappedBy = "animal")
-    private List<Order> orders;
-
-    public Animal(String name, Integer age, Double price, Breed breed) {
+    public Animal(String name, Integer age, double price, String breedId) {
         this.name = name;
         this.age = age;
         this.price = price;
-        this.breed = breed;
+        this.breedId = breedId;
     }
 }

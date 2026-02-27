@@ -41,8 +41,8 @@
         <tr th:each="animal : ${animals}">
             <td th:text="${animal.name}">Имя</td>
             <td th:text="${animal.age}">0</td>
-            <td th:text="${animal.breed.name}">Порода</td>
-            <td th:text="${animal.breed.category.name}">Категория</td>
+            <td th:text="${animal.breed}">Порода</td>
+            <td th:text="${animal.category}">Категория</td>
             <td th:text="${animal.price}">0</td>
         </tr>
         </tbody>

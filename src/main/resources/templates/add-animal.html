@@ -23,7 +23,7 @@
         <label for="breedId">Порода:</label>
         <select id="breedId" th:field="*{breedId}">
             <option value="">-- Выберите породу --</option>
-            <option th:each="breed : ${breeds}" th:value="${breed.id}" th:text="${breed.name} + ' (' + ${breed.category.name} + ')'">Порода</option>
+            <option th:each="breed : ${breeds}" th:value="${breed.id}" th:text="${breed.name}">Порода</option>
         </select>
         <span th:if="${#fields.hasErrors('breedId')}" th:errors="*{breedId}" style="color: red;"></span>
     </div>

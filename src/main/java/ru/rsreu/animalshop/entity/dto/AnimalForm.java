@@ -23,7 +23,7 @@ public class AnimalForm {
     private Integer age;
 
     @NotNull(message = "Порода должна быть выбрана")
-    private Long breedId;
+    private String breedId;
 
     @NotNull(message = "Цена должна быть указана")
     @Min(value = 0, message = "Цена не может быть отрицательной")

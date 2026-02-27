@@ -2,12 +2,9 @@ spring:
   application:
     name: animal-shop
   mongodb:
-    host: localhost
-    port: 27017
-    database: animal_shop
-    username: user
-    password: 8912
-
+    uri: mongodb://user:8912@localhost:27017/admin
+  autoconfigure:
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
   jpa:
     hibernate:
       ddl-auto: update

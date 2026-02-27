@@ -19,7 +19,7 @@ public class OrderForm {
     private String email;
 
     @NotNull(message = "Животное должно быть выбрано")
-    private Long animalId;
+    private String animalId;
 
     @NotNull(message = "Количество должно быть указано")
     @Min(value = 1, message = "Количество должно быть не меньше 1")

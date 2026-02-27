@@ -22,7 +22,7 @@
         <label for="animalId">Животное:</label>
         <select id="animalId" th:field="*{animalId}">
             <option value="">-- Выберите животное --</option>
-            <option th:each="animal : ${animals}" th:value="${animal.id}" th:text="${animal.name} + ' (' + ${animal.age} + ', ' + ${animal.breed.category.name} + ', ' + ${animal.breed.name} + ')'">Животное</option>
+            <option th:each="animal : ${animals}" th:value="${animal.id}" th:text="${animal.name}'">Животное</option>
         </select>
         <span th:if="${#fields.hasErrors('animalId')}" th:errors="*{animalId}" style="color: red;"></span>
     </div>

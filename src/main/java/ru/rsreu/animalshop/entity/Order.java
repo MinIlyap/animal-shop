@@ -2,36 +2,31 @@ package ru.rsreu.animalshop.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "orders")
+@Document(collection = "orders")
+@NoArgsConstructor
 @Getter
 public class Order {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
-    @Column(nullable = false)
     @Setter
     private String customerName;
 
-    @Column(nullable = false)
     @Setter
     private String email;
 
-    @Column(nullable = false)
     @Setter
     private Integer quantity;
 
-    @Column(nullable = false)
     @Setter
     private LocalDateTime orderDate;
 
-    @ManyToOne
-    @JoinColumn(name = "animal_id", nullable = false)
     @Setter
-    private Animal animal;
+    private String animalId;
 }

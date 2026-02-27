@@ -45,7 +45,7 @@ public class OrderController {
         order.setEmail(orderForm.getEmail());
         order.setQuantity(orderForm.getQuantity());
         order.setOrderDate(LocalDateTime.now());
-        order.setAnimal(animal);
+        order.setAnimalId(animal.getId());
 
         orderRepo.save(order);
         return "redirect:/order/success";
