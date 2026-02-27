@@ -20,7 +20,7 @@ public class Animal {
     @NotBlank(message = "Вид животного не должен быть пустым")
     private String species;
 
-    @NotNull(message = "Цена должна быть указана")
+    @NotBlank(message = "Цена не должна быть пустой")
     @Min(value = 0, message = "Цена не может быть отрицательной")
     @Digits(integer = 6, fraction = 2, message = "Цена должна быть числом с двумя десятичными знаками")
     private double price;
