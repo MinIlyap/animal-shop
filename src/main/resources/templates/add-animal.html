@@ -3,29 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <title>Добавить животное</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
 <h1>Добавить новое животное</h1>
 
-<form action="#" th:action="@{/animals/add}" th:object="${animal}" method="post">
+<form action="#" th:action="@{/animals/add}" th:object="${animalForm}" method="post">
     <div>
         <label for="name">Имя:</label>
         <input type="text" id="name" th:field="*{name}">
-        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;">Ошибка имени</span>
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
     </div>
     <div>
-        <label for="species">Вид:</label>
-        <input type="text" id="species" th:field="*{species}">
-        <span th:if="${#fields.hasErrors('species')}" th:errors="*{species}" style="color: red;">Ошибка вида</span>
+        <label for="age">Возраст (лет):</label>
+        <input type="number" id="age" th:field="*{age}" min="0">
+        <span th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="color: red;"></span>
+    </div>
+    <div>
+        <label for="breedId">Порода:</label>
+        <select id="breedId" th:field="*{breedId}">
+            <option value="">-- Выберите породу --</option>
+            <option th:each="breed : ${breeds}" th:value="${breed.id}" th:text="${breed.name} + ' (' + ${breed.category.name} + ')'">Порода</option>
+        </select>
+        <span th:if="${#fields.hasErrors('breedId')}" th:errors="*{breedId}" style="color: red;"></span>
     </div>
     <div>
         <label for="price">Цена (руб.):</label>
         <input type="number" step="0.01" id="price" th:field="*{price}">
-        <span th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red;">Ошибка цены</span>
+        <span th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red;"></span>
     </div>
-    <div>
-        <button type="submit">Добавить</button>
-    </div>
+    <button type="submit">Добавить</button>
 </form>
 
 <a href="/">Вернуться на главную</a>

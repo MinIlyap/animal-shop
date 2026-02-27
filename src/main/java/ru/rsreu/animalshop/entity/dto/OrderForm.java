@@ -1,4 +1,4 @@
-package ru.rsreu.animalshop.model;
+package ru.rsreu.animalshop.entity.dto;
 
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
@@ -17,6 +17,9 @@ public class OrderForm {
     @NotBlank(message = "Email обязателен")
     @Email(message = "Некорректный формат email")
     private String email;
+
+    @NotNull(message = "Животное должно быть выбрано")
+    private Long animalId;
 
     @NotNull(message = "Количество должно быть указано")
     @Min(value = 1, message = "Количество должно быть не меньше 1")

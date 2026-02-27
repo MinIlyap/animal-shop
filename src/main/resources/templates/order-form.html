@@ -19,13 +19,19 @@
         <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></span>
     </div>
     <div>
+        <label for="animalId">Животное:</label>
+        <select id="animalId" th:field="*{animalId}">
+            <option value="">-- Выберите животное --</option>
+            <option th:each="animal : ${animals}" th:value="${animal.id}" th:text="${animal.name} + ' (' + ${animal.age} + ', ' + ${animal.breed.category.name} + ', ' + ${animal.breed.name} + ')'">Животное</option>
+        </select>
+        <span th:if="${#fields.hasErrors('animalId')}" th:errors="*{animalId}" style="color: red;"></span>
+    </div>
+    <div>
         <label for="quantity">Количество:</label>
         <input type="number" id="quantity" th:field="*{quantity}" min="1">
         <span th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}" style="color: red;"></span>
     </div>
-    <div>
-        <button type="submit">Заказать</button>
-    </div>
+    <button type="submit">Заказать</button>
 </form>
 
 <a href="/">Вернуться на главную</a>
