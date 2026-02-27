@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @AllArgsConstructor
 @Getter
-public class AnumalView {
+public class AnimalView {
     private String id;
     private String name;
     private Integer age;

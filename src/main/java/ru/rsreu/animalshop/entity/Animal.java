@@ -26,11 +26,4 @@ public class Animal {
 
     @Setter
     private String breedId;
-
-    public Animal(String name, Integer age, double price, String breedId) {
-        this.name = name;
-        this.age = age;
-        this.price = price;
-        this.breedId = breedId;
-    }
 }

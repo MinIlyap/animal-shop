@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import ru.rsreu.animalshop.entity.Animal;
 import ru.rsreu.animalshop.entity.Breed;
 import ru.rsreu.animalshop.entity.Category;
-import ru.rsreu.animalshop.entity.dto.AnumalView;
+import ru.rsreu.animalshop.entity.dto.AnimalView;
 import ru.rsreu.animalshop.repository.AnimalRepository;
 import ru.rsreu.animalshop.repository.BreedRepository;
 import ru.rsreu.animalshop.repository.CategoryRepository;
@@ -28,7 +28,7 @@ public class HomeController {
     public String home(Model model) {
         List<Animal> animals = animalRepository.findAll();
 
-        List<AnumalView> animalViews = animals.stream()
+        List<AnimalView> animalViews = animals.stream()
                         .map(animal -> {
                             Breed breed = breedRepo.findById(animal.getBreedId()).orElse(null);
                             String breedName = breed != null ? breed.getName() : "неизвестно";
@@ -37,7 +37,7 @@ public class HomeController {
                                 Category category = categoryRepo.findById(breed.getCategoryId()).orElse(null);
                                 categoryName = category != null ? category.getName() : "неизвестно";
                             }
-                            return new AnumalView(animal.getId(), animal.getName(), animal.getAge(),
+                            return new AnimalView(animal.getId(), animal.getName(), animal.getAge(),
                                     breedName, categoryName, animal.getPrice());
                         }).collect(Collectors.toList());
 
