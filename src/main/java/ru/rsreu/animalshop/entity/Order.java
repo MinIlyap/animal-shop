@@ -30,6 +30,10 @@ public class Order {
     @Setter
     private LocalDateTime orderDate;
 
+    @Column(nullable = false)
+    @Setter
+    private double totalPrice;
+
     @ManyToOne
     @JoinColumn(name = "animal_id", nullable = false)
     @Setter

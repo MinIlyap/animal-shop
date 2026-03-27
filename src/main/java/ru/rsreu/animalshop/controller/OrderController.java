@@ -9,17 +9,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import ru.rsreu.animalshop.entity.dto.OrderForm;
-import ru.rsreu.animalshop.entity.mapping.OrderMapper;
 import ru.rsreu.animalshop.repository.AnimalRepository;
-import ru.rsreu.animalshop.repository.OrderRepository;
+import ru.rsreu.animalshop.service.OrderService;
 
 @Controller
 @RequestMapping("/order")
 @AllArgsConstructor
 public class OrderController {
-    private final OrderRepository orderRepo;
     private final AnimalRepository animalRepo;
-    private final OrderMapper orderMapper;
+    private final OrderService orderService;
 
     @GetMapping
     public String showOrderForm(Model model) {
@@ -35,7 +33,8 @@ public class OrderController {
             return "order-form";
         }
 
-        orderRepo.save(orderMapper.fromDTO(orderForm));
+        orderService.processOrder(orderForm);
+
         return "redirect:/order/success";
     }
 
