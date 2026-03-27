@@ -16,14 +16,6 @@ public class Order {
 
     @Column(nullable = false)
     @Setter
-    private String customerName;
-
-    @Column(nullable = false)
-    @Setter
-    private String email;
-
-    @Column(nullable = false)
-    @Setter
     private Integer quantity;
 
     @Column(nullable = false)
@@ -33,6 +25,11 @@ public class Order {
     @Column(nullable = false)
     @Setter
     private double totalPrice;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    @Setter
+    private User user;
 
     @ManyToOne
     @JoinColumn(name = "animal_id", nullable = false)
