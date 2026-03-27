@@ -7,6 +7,7 @@
 </head>
 <body>
 <h1>Регистрация</h1>
+<div th:if="${error}" th:text="${error}" style="color: red; margin-bottom: 1rem;"></div>
 <form action="#" th:action="@{/register}" th:object="${userRegistrationDTO}" method="post">
     <div>
         <label for="email">Email:</label>
