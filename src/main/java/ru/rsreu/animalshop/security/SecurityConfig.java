@@ -14,7 +14,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @AllArgsConstructor
 public class SecurityConfig {
 
-    private final UserService userService;
+    private final MyUserDetailsService myUserDetailsService;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -29,7 +29,7 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                        .loginPage(".login")
+                        .loginPage("/login")
                         .defaultSuccessUrl("/profile", true)
                         .permitAll()
                 )
@@ -38,7 +38,7 @@ public class SecurityConfig {
                         .logoutSuccessUrl("/")
                         .permitAll()
                 )
-                .userDetailsService(userService);
+                .userDetailsService(myUserDetailsService);
 
         return http.build();
     }

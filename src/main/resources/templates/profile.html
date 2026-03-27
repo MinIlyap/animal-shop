@@ -9,34 +9,30 @@
 <h1>Профиль пользователя</h1>
 <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
 <p><strong>Никнейм:</strong> <span th:text="${user.username}"></span></p>
-<p><strong>Пол:</strong> <span th:text="${user.gender == 'MALE' ? 'Мужской' : 'Женский'}"></span></p>
+<p><strong>Пол:</strong> <span th:text="${user.gender.displayName}"></span></p>
 
 <h2>Мои заказы</h2>
-<div th:if="${orders.isEmpty()}">У вас пока нет заказов.</div>
-<table th:if="${not orders.isEmpty()}">
+<table th:if="${not #lists.isEmpty(orders)}">
     <thead>
     <tr>
-        <th>Номер заказа</th>
+        <th>Дата</th>
         <th>Животное</th>
         <th>Количество</th>
-        <th>Сумма</th>
-        <th>Дата</th>
+        <th>Общая сумма</th>
     </tr>
     </thead>
     <tbody>
     <tr th:each="order : ${orders}">
-        <td th:text="${order.id}">1</td>
-        <td th:text="${order.animal.name}">Название</td>
-        <td th:text="${order.quantity}">1</td>
-        <td th:text="${order.totalPrice}">0</td>
         <td th:text="${order.orderDate}">дата</td>
+        <td th:text="${order.animal.name}">животное</td>
+        <td th:text="${order.quantity}">количество</td>
+        <td th:text="${order.totalPrice}">цена</td>
     </tr>
     </tbody>
 </table>
+<p th:if="${#lists.isEmpty(orders)}">У вас пока нет заказов.</p>
 
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Выйти</button>
-</form>
-<a href="/">На главную</a>
+<a href="/">На главную</a> |
+<a href="/logout">Выйти</a>
 </body>
 </html>

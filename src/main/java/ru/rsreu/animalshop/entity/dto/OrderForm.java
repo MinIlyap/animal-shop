@@ -12,9 +12,6 @@ import ru.rsreu.animalshop.entity.User;
 @AllArgsConstructor
 @NoArgsConstructor
 public class OrderForm {
-    @NotNull(message = "Пользователь должен быть задан")
-    private User user;
-
     @NotNull(message = "Животное должно быть выбрано")
     private Long animalId;
 

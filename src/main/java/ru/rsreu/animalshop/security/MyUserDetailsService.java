@@ -7,28 +7,13 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import ru.rsreu.animalshop.entity.User;
-import ru.rsreu.animalshop.entity.dto.UserRegistrationDTO;
-import ru.rsreu.animalshop.entity.mapping.UserMapper;
 import ru.rsreu.animalshop.repository.UserRepository;
 
 @Service
 @AllArgsConstructor
-public class UserService implements UserDetailsService {
+public class MyUserDetailsService implements UserDetailsService {
 
     private final UserRepository userRepo;
-    private final UserMapper mapper;
-
-    public void register(UserRegistrationDTO dto) {
-        if (userRepo.existsByEmail(dto.getEmail())) {
-            throw new IllegalArgumentException("Пользователь с таким email уже существует");
-        }
-
-        if (!dto.getPassword().equals(dto.getConfirmPassword())) {
-            throw new IllegalArgumentException("Пароли не совпадают");
-        }
-
-        userRepo.save(mapper.fromDTO(dto));
-    }
 
     @Override
     public UserDetails loadUserByUsername(@NonNull String email) throws UsernameNotFoundException {

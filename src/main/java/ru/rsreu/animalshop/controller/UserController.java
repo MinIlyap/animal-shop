@@ -8,11 +8,12 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import ru.rsreu.animalshop.entity.Gender;
 import ru.rsreu.animalshop.entity.User;
 import ru.rsreu.animalshop.entity.dto.UserRegistrationDTO;
 import ru.rsreu.animalshop.repository.OrderRepository;
 import ru.rsreu.animalshop.repository.UserRepository;
-import ru.rsreu.animalshop.security.UserService;
+import ru.rsreu.animalshop.service.UserService;
 
 @Controller
 @AllArgsConstructor
@@ -24,12 +25,13 @@ public class UserController {
 
     @GetMapping("/register")
     public String showRegistrationForm(Model model) {
-        model.addAttribute("userRegistrationDto", new UserRegistrationDTO());
+        model.addAttribute("userRegistrationDTO", new UserRegistrationDTO());
+        model.addAttribute("genders", Gender.values());
         return "register";
     }
 
     @PostMapping("/register")
-    public String registerUser(@Valid UserRegistrationDTO dto,
+    public String registerUser(@Valid UserRegistrationDTO userRegistrationDTO,
                                BindingResult result,
                                Model model) {
         if (result.hasErrors()) {
@@ -37,7 +39,7 @@ public class UserController {
         }
 
         try {
-            userService.register(dto);
+            userService.register(userRegistrationDTO);
         } catch (IllegalArgumentException e) {
             model.addAttribute("error", e.getMessage());
             return "register";

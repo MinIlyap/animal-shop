@@ -17,7 +17,6 @@ public class OrderMapper {
     public Order fromDTO(OrderForm orderDTO) {
         Order order = new Order();
 
-        order.setUser(orderDTO.getUser());
         order.setQuantity(orderDTO.getQuantity());
         order.setOrderDate(LocalDateTime.now());
         order.setAnimal(repository.findById(orderDTO.getAnimalId())

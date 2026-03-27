@@ -2,11 +2,12 @@ package ru.rsreu.animalshop.entity.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import ru.rsreu.animalshop.Gender;
+import ru.rsreu.animalshop.entity.Gender;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -26,6 +27,6 @@ public class UserRegistrationDTO {
     @NotBlank(message = "Никнейм обязателен")
     private String username;
 
-    @NotBlank(message = "Пол обязателен")
+    @NotNull(message = "Пол обязателен")
     private Gender gender;
 }

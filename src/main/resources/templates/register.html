@@ -7,39 +7,37 @@
 </head>
 <body>
 <h1>Регистрация</h1>
-<form th:action="@{/register}" th:object="${userRegistrationDto}" method="post">
+<form action="#" th:action="@{/register}" th:object="${userRegistrationDTO}" method="post">
     <div>
-        <label>Email:</label>
-        <input type="email" th:field="*{email}" required>
-        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:red"></span>
+        <label for="email">Email:</label>
+        <input type="text" id="email" th:field="*{email}">
+        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></span>
     </div>
     <div>
-        <label>Пароль:</label>
-        <input type="password" th:field="*{password}" required>
-        <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:red"></span>
+        <label for="username">Никнейм:</label>
+        <input type="text" id="username" th:field="*{username}">
+        <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="color: red;"></span>
     </div>
     <div>
-        <label>Подтверждение пароля:</label>
-        <input type="password" th:field="*{confirmPassword}" required>
-        <span th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" style="color:red"></span>
-    </div>
-    <div>
-        <label>Никнейм:</label>
-        <input type="text" th:field="*{username}" required>
-        <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="color:red"></span>
-    </div>
-    <div>
-        <label>Пол:</label>
-        <select th:field="*{gender}">
-            <option value="">Выберите</option>
-            <option value="MALE">Мужской</option>
-            <option value="FEMALE">Женский</option>
+        <label for="gender">Пол:</label>
+        <select id="gender" th:field="*{gender}">
+            <option value="">-- Выберите --</option>
+            <option th:each="g : ${genders}" th:value="${g}" th:text="${g.displayName}">Пол</option>
         </select>
-        <span th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" style="color:red"></span>
+        <span th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" style="color: red;"></span>
     </div>
-    <div th:if="${error}" style="color:red" th:text="${error}"></div>
+    <div>
+        <label for="password">Пароль:</label>
+        <input type="password" id="password" th:field="*{password}">
+        <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color: red;"></span>
+    </div>
+    <div>
+        <label for="confirmPassword">Подтверждение пароля:</label>
+        <input type="password" id="confirmPassword" th:field="*{confirmPassword}">
+        <span th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" style="color: red;"></span>
+    </div>
     <button type="submit">Зарегистрироваться</button>
 </form>
-<a href="/">На главную</a>
+<p>Уже есть аккаунт? <a href="/login">Войти</a></p>
 </body>
 </html>
