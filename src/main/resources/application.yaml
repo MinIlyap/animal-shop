@@ -6,6 +6,44 @@ spring:
     username: user
     password: 8912
     driver-class-name: org.postgresql.Driver
+  profiles:
+    active: dev
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
   jpa:
     hibernate:
       ddl-auto: update
+
+app:
+  shop:
+    max-animals-per-page: 10
+    default-discount: 0.05
+  notification:
+    enabled: false
+    email-from: "dev@animalshop.local"
+  admin-emails:
+    - admin@dev.local
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+app:
+  shop:
+    max-animals-per-page: 50
+    default-discount: 0.0
+  notification:
+    enabled: true
+    email-from: "support@animalshop.ru"
+  admin-emails:
+    - admin@animalshop.ru
+    - ceo@animalshop.ru
