@@ -25,8 +25,6 @@ app:
   notification:
     enabled: false
     email-from: "dev@animalshop.local"
-  admin-emails:
-    - admin@dev.local
 
 ---
 spring:
@@ -44,6 +42,3 @@ app:
   notification:
     enabled: true
     email-from: "support@animalshop.ru"
-  admin-emails:
-    - admin@animalshop.ru
-    - ceo@animalshop.ru
