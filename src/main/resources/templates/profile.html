@@ -23,7 +23,7 @@
     </thead>
     <tbody>
     <tr th:each="order : ${orders}">
-        <td th:text="${order.orderDate}">дата</td>
+        <td th:text="${#temporals.format(order.orderDate, 'dd:MM:yyyy HH:mm')}">дата</td>
         <td th:text="${order.animal.name}">животное</td>
         <td th:text="${order.quantity}">количество</td>
         <td th:text="${order.totalPrice}">цена</td>
