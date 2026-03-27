@@ -35,4 +35,11 @@ public class Animal {
 
     @OneToMany(mappedBy = "animal")
     private List<Order> orders;
+
+    public Animal(String name, Integer age, double price, Breed breed) {
+        this.name = name;
+        this.age = age;
+        this.price = price;
+        this.breed = breed;
+    }
 }

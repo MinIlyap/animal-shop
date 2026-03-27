@@ -13,15 +13,12 @@ public class UserMapper {
     private final PasswordEncoder encoder;
 
     public User fromDTO(UserRegistrationDTO dto) {
-        User user = new User();
-
-        user.setEmail(dto.getEmail());
-        user.setPassword(encoder.encode(dto.getPassword()));
-        user.setUsername(dto.getUsername());
-        user.setGender(dto.getGender());
-        System.out.println(dto.getGender());
-        user.setRole(Role.USER);
-
-        return user;
+        return new User(
+                dto.getEmail(),
+                encoder.encode(dto.getPassword()),
+                dto.getUsername(),
+                dto.getGender(),
+                Role.USER
+        );
     }
 }

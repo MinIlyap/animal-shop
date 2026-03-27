@@ -20,18 +20,14 @@ public class OrderService {
     private final UserRepository userRepo;
     private final AppProperties appProperties;
 
-    public void processOrder(OrderForm orderForm) {
+    public Order processOrder(OrderForm orderForm) {
         Order processingOrder = orderMapper.fromDTO(orderForm);
 
         double priceAfterDiscount = processingOrder.getAnimal().getPrice()
                 * (1 - appProperties.getShop().getDefaultDiscount());
         double totalPrice = priceAfterDiscount * processingOrder.getQuantity();
 
-        UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext()
-                        .getAuthentication().getPrincipal();
-
-        User currentUser = userRepo.findByEmail(userDetails.getUsername())
-                        .orElseThrow(() -> new IllegalStateException("Пользователь не найден"));
+        User currentUser = getCurrentUser();
 
         processingOrder.setUser(currentUser);
         processingOrder.setTotalPrice(totalPrice);
@@ -41,6 +37,14 @@ public class OrderService {
         if (appProperties.getNotification().isEnabled()) {
             sendOrderConfirmation(processingOrder);
         }
+
+        return processingOrder;
+    }
+
+    public User getCurrentUser() {
+        UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return userRepo.findByEmail(userDetails.getUsername())
+                .orElseThrow(() -> new IllegalStateException("User not found"));
     }
 
     private void sendOrderConfirmation(Order order) {

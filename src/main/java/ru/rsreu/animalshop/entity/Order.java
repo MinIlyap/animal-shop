@@ -2,12 +2,14 @@ package ru.rsreu.animalshop.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "orders")
+@NoArgsConstructor
 @Getter
 public class Order {
     @Id
@@ -35,4 +37,10 @@ public class Order {
     @JoinColumn(name = "animal_id", nullable = false)
     @Setter
     private Animal animal;
+
+    public Order(Integer quantity, LocalDateTime orderDate, Animal animal) {
+        this.quantity = quantity;
+        this.orderDate = orderDate;
+        this.animal = animal;
+    }
 }
