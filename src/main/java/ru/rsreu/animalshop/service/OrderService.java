@@ -43,6 +43,7 @@ public class OrderService {
 
     public User getCurrentUser() {
         UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
         return userRepo.findByEmail(userDetails.getUsername())
                 .orElseThrow(() -> new IllegalStateException("User not found"));
     }

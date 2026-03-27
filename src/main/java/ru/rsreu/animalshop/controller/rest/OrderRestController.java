@@ -36,11 +36,10 @@ public class OrderRestController {
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<OrderResponse> createOrder(@RequestBody OrderForm orderForm) {
         Order order = orderService.processOrder(orderForm);
         OrderResponse response = orderMapper.toResponse(order);
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }
