@@ -17,7 +17,7 @@ public class Animal {
     @NotBlank(message = "Имя не должно быть пустым")
     private String name;
 
-    @NotBlank(message = "Вид животного не должен быть пустым")
+    @NotBlank(message = "Вид животного не должен быть пустым!")
     private String species;
 
     @NotBlank(message = "Цена не должна быть пустой")
