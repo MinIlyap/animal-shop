@@ -8,13 +8,10 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import ru.rsreu.animalshop.entity.Animal;
-import ru.rsreu.animalshop.entity.Order;
 import ru.rsreu.animalshop.entity.dto.OrderForm;
+import ru.rsreu.animalshop.entity.mapping.OrderMapper;
 import ru.rsreu.animalshop.repository.AnimalRepository;
 import ru.rsreu.animalshop.repository.OrderRepository;
-
-import java.time.LocalDateTime;
 
 @Controller
 @RequestMapping("/order")
@@ -22,6 +19,7 @@ import java.time.LocalDateTime;
 public class OrderController {
     private final OrderRepository orderRepo;
     private final AnimalRepository animalRepo;
+    private final OrderMapper orderMapper;
 
     @GetMapping
     public String showOrderForm(Model model) {
@@ -37,17 +35,7 @@ public class OrderController {
             return "order-form";
         }
 
-        Animal animal = animalRepo.findById(orderForm.getAnimalId())
-                .orElseThrow(() -> new IllegalArgumentException("Неверное животное"));
-
-        Order order = new Order();
-        order.setCustomerName(orderForm.getCustomerName());
-        order.setEmail(orderForm.getEmail());
-        order.setQuantity(orderForm.getQuantity());
-        order.setOrderDate(LocalDateTime.now());
-        order.setAnimal(animal);
-
-        orderRepo.save(order);
+        orderRepo.save(orderMapper.fromDTO(orderForm));
         return "redirect:/order/success";
     }
 

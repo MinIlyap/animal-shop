@@ -8,9 +8,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import ru.rsreu.animalshop.entity.Animal;
-import ru.rsreu.animalshop.entity.Breed;
 import ru.rsreu.animalshop.entity.dto.AnimalForm;
+import ru.rsreu.animalshop.entity.mapping.AnimalMapper;
 import ru.rsreu.animalshop.repository.AnimalRepository;
 import ru.rsreu.animalshop.repository.BreedRepository;
 
@@ -20,6 +19,7 @@ import ru.rsreu.animalshop.repository.BreedRepository;
 public class AnimalController {
     private final AnimalRepository animalRepo;
     private final BreedRepository breedRepo;
+    private final AnimalMapper animalMapper;
 
     @GetMapping("/add")
     public String showAddForm(Model model) {
@@ -35,16 +35,7 @@ public class AnimalController {
             return "add-animal";
         }
 
-        Breed breed = breedRepo.findById(animalForm.getBreedId())
-                .orElseThrow(() -> new IllegalArgumentException("Неверная категория"));
-
-        Animal animal = new Animal();
-        animal.setName(animalForm.getName());
-        animal.setAge(animalForm.getAge());
-        animal.setPrice(animalForm.getPrice());
-        animal.setBreed(breed);
-
-        animalRepo.save(animal);
+        animalRepo.save(animalMapper.fromDTO(animalForm));
         return "redirect:/";
     }
 }
