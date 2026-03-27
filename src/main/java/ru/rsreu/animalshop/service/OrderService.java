@@ -1,8 +1,10 @@
 package ru.rsreu.animalshop.service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import ru.rsreu.animalshop.config.AppProperties;
 import ru.rsreu.animalshop.entity.Order;
@@ -42,9 +44,36 @@ public class OrderService {
     }
 
     public User getCurrentUser() {
-        UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return userRepo.findByEmail(userDetails.getUsername())
-                .orElseThrow(() -> new IllegalStateException("User not found"));
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null) {
+            throw new RuntimeException("No authentication found");
+        }
+
+        Object principal = auth.getPrincipal();
+        String username = null;
+
+        if (principal instanceof UserDetails) {
+            username = ((UserDetails) principal).getUsername();
+        } else if (principal instanceof Jwt) {
+            Jwt jwt = (Jwt) principal;
+            // Попробуем извлечь username из стандартного claim "sub"
+            username = jwt.getSubject();
+            if (username == null) {
+                // Если sub отсутствует, попробуем другой распространённый claim
+                username = jwt.getClaim("user_name");
+            }
+            if (username == null) {
+                // Если используется Client Credentials, информации о пользователе нет
+                throw new RuntimeException("JWT does not contain user identifier (sub or user_name claim)");
+            }
+        } else {
+            throw new RuntimeException("Unsupported principal type: " + principal.getClass());
+        }
+
+        // Ищем пользователя по username (или email) в базе
+        String finalUsername = username;
+        return userRepo.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found with username: " + finalUsername));
     }
 
     private void sendOrderConfirmation(Order order) {
