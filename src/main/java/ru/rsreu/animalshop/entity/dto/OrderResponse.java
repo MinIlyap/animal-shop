@@ -1,14 +1,12 @@
 package ru.rsreu.animalshop.entity.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
+@Data
 @AllArgsConstructor
-@Getter
-@Setter
+@NoArgsConstructor
 public class OrderResponse {
     private Long id;
     private LocalDateTime orderDate;

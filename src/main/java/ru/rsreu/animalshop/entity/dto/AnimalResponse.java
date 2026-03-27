@@ -1,12 +1,10 @@
 package ru.rsreu.animalshop.entity.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
+@Data
 @AllArgsConstructor
-@Getter
-@Setter
+@NoArgsConstructor
 public class AnimalResponse {
     private Long id;
     private String name;

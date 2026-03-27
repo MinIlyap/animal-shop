@@ -1,8 +1,6 @@
 package ru.rsreu.animalshop.controller.rest;
 
 import lombok.AllArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +12,9 @@ import ru.rsreu.animalshop.entity.mapping.OrderMapper;
 import ru.rsreu.animalshop.repository.OrderRepository;
 import ru.rsreu.animalshop.service.OrderService;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @RestController
 @RequestMapping("/api/orders")
 @AllArgsConstructor
@@ -23,11 +24,13 @@ public class OrderRestController {
     private final OrderMapper orderMapper;
 
     @GetMapping
-    public ResponseEntity<Page<OrderResponse>> getOrdersForCurrentUser(Pageable pageable) {
+    public ResponseEntity<List<OrderResponse>> getOrdersForCurrentUser() {
         User currentUser = orderService.getCurrentUser();
 
-        Page<Order> orders = orderRepository.findByUser(currentUser, pageable);
-        Page<OrderResponse> response = orders.map(orderMapper::toResponse);
+        List<Order> orders = orderRepository.findByUser(currentUser);
+        List<OrderResponse> response = orders.stream()
+                .map(orderMapper::toResponse)
+                .collect(Collectors.toList());
 
         return ResponseEntity.ok(response);
     }
