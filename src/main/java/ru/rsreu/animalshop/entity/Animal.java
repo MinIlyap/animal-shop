@@ -9,8 +9,8 @@ import java.util.List;
 
 @Entity
 @Table(name = "animals")
-@Getter
 @NoArgsConstructor
+@Getter
 public class Animal {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

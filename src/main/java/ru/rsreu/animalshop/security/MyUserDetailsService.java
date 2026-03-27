@@ -12,7 +12,6 @@ import ru.rsreu.animalshop.repository.UserRepository;
 @Service
 @AllArgsConstructor
 public class MyUserDetailsService implements UserDetailsService {
-
     private final UserRepository userRepo;
 
     @Override

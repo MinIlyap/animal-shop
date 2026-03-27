@@ -10,7 +10,6 @@ import ru.rsreu.animalshop.entity.dto.UserRegistrationDTO;
 @Component
 @AllArgsConstructor
 public class UserMapper {
-
     private final PasswordEncoder encoder;
 
     public User fromDTO(UserRegistrationDTO dto) {

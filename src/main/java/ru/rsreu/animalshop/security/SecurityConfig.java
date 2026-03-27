@@ -13,7 +13,6 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 @AllArgsConstructor
 public class SecurityConfig {
-
     private final MyUserDetailsService myUserDetailsService;
 
     @Bean
@@ -42,5 +41,4 @@ public class SecurityConfig {
 
         return http.build();
     }
-
 }

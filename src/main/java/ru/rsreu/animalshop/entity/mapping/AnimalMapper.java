@@ -6,10 +6,9 @@ import ru.rsreu.animalshop.entity.Animal;
 import ru.rsreu.animalshop.entity.dto.AnimalForm;
 import ru.rsreu.animalshop.repository.BreedRepository;
 
-@AllArgsConstructor
 @Component
+@AllArgsConstructor
 public class AnimalMapper {
-
     private final BreedRepository repository;
 
     public Animal fromDTO(AnimalForm animalDTO) {

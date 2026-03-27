@@ -7,10 +7,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import ru.rsreu.animalshop.entity.User;
 
-@Getter
-@Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 public class OrderForm {
     @NotNull(message = "Животное должно быть выбрано")
     private Long animalId;

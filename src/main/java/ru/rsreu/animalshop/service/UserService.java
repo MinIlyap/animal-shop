@@ -9,7 +9,6 @@ import ru.rsreu.animalshop.repository.UserRepository;
 @Service
 @AllArgsConstructor
 public class UserService {
-
     private final UserRepository userRepo;
     private final UserMapper mapper;
 
