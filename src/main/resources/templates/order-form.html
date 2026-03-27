@@ -9,16 +9,6 @@
 
 <form action="#" th:action="@{/order}" th:object="${orderForm}" method="post">
     <div>
-        <label for="customerName">Ваше имя:</label>
-        <input type="text" id="customerName" th:field="*{customerName}">
-        <span th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}" style="color: red;"></span>
-    </div>
-    <div>
-        <label for="email">Email:</label>
-        <input type="email" id="email" th:field="*{email}">
-        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></span>
-    </div>
-    <div>
         <label for="animalId">Животное:</label>
         <select id="animalId" th:field="*{animalId}">
             <option value="">-- Выберите животное --</option>

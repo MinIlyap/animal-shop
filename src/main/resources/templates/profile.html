@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой профиль</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Профиль пользователя</h1>
+<p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+<p><strong>Никнейм:</strong> <span th:text="${user.username}"></span></p>
+<p><strong>Пол:</strong> <span th:text="${user.gender == 'MALE' ? 'Мужской' : 'Женский'}"></span></p>
+
+<h2>Мои заказы</h2>
+<div th:if="${orders.isEmpty()}">У вас пока нет заказов.</div>
+<table th:if="${not orders.isEmpty()}">
+    <thead>
+    <tr>
+        <th>Номер заказа</th>
+        <th>Животное</th>
+        <th>Количество</th>
+        <th>Сумма</th>
+        <th>Дата</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.id}">1</td>
+        <td th:text="${order.animal.name}">Название</td>
+        <td th:text="${order.quantity}">1</td>
+        <td th:text="${order.totalPrice}">0</td>
+        <td th:text="${order.orderDate}">дата</td>
+    </tr>
+    </tbody>
+</table>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Выйти</button>
+</form>
+<a href="/">На главную</a>
+</body>
+</html>

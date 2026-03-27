@@ -5,18 +5,15 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import ru.rsreu.animalshop.entity.User;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class OrderForm {
-    @NotBlank(message = "Имя покупателя не должно быть пустым")
-    private String customerName;
-
-    @NotBlank(message = "Email обязателен")
-    @Email(message = "Некорректный формат email")
-    private String email;
+    @NotNull(message = "Пользователь должен быть задан")
+    private User user;
 
     @NotNull(message = "Животное должно быть выбрано")
     private Long animalId;

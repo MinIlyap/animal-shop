@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Регистрация</h1>
+<form th:action="@{/register}" th:object="${userRegistrationDto}" method="post">
+    <div>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required>
+        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:red"></span>
+    </div>
+    <div>
+        <label>Пароль:</label>
+        <input type="password" th:field="*{password}" required>
+        <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:red"></span>
+    </div>
+    <div>
+        <label>Подтверждение пароля:</label>
+        <input type="password" th:field="*{confirmPassword}" required>
+        <span th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" style="color:red"></span>
+    </div>
+    <div>
+        <label>Никнейм:</label>
+        <input type="text" th:field="*{username}" required>
+        <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="color:red"></span>
+    </div>
+    <div>
+        <label>Пол:</label>
+        <select th:field="*{gender}">
+            <option value="">Выберите</option>
+            <option value="MALE">Мужской</option>
+            <option value="FEMALE">Женский</option>
+        </select>
+        <span th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" style="color:red"></span>
+    </div>
+    <div th:if="${error}" style="color:red" th:text="${error}"></div>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+<a href="/">На главную</a>
+</body>
+</html>
