@@ -42,7 +42,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
         System.out.println("=== Animal Shop OAuth2 REST Client Demo ===\n");
 
         try {
-            obtainAccessToken();
+            obtainAccessToken(clientId, clientSecret, scope);
 
             System.out.println("--- GET /api/animals (public) ---");
             List<AnimalResponse> animals = getAllAnimals();
@@ -62,6 +62,8 @@ public class AnimalShopRestClient implements CommandLineRunner {
             AnimalResponse updated = updateAnimal(created.getId(), newAnimal);
             System.out.println("Цена обновлена: " + updated.getPrice() + " руб.");
 
+            obtainAccessToken("animalshop-client-writtable", "123", "read write delete");
+
             System.out.println("\n--- DELETE /api/animals/" + created.getId() + " ---");
             deleteAnimal(created.getId());
             System.out.println("Животное удалено");
@@ -77,7 +79,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
         }
     }
 
-    private void obtainAccessToken() {
+    private void obtainAccessToken(String clientId, String clientSecret, String scope) {
         System.out.println("Запрос access token...");
         HttpHeaders headers = new HttpHeaders();
         headers.setBasicAuth(clientId, clientSecret);

@@ -17,7 +17,7 @@ oauth2:
   token-uri: http://localhost:8080/oauth2/token
   client-id: animalshop-client
   client-secret: secret123
-  scope: write
+  scope: read write
 
 ---
 spring:

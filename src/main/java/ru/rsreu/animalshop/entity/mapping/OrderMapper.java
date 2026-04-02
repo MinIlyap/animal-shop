@@ -27,7 +27,7 @@ public interface OrderMapper {
     }
 
     @Mapping(target = "animalName", expression = "java(order.getAnimal().getName())")
-    @Mapping(target = "customerName", expression = "java(order.getUser().getUsername())")
-    @Mapping(target = "email", expression = "java(order.getUser().getEmail())")
+    @Mapping(target = "customerName", expression = "java(order.getUser() != null ? order.getUser().getUsername() : new String())")
+    @Mapping(target = "email", expression = "java(order.getUser() != null ? order.getUser().getEmail() : new String())")
     OrderResponse toResponse(Order order);
 }

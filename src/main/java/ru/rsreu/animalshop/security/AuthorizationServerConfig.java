@@ -36,12 +36,10 @@ public class AuthorizationServerConfig {
     @Bean
     @Order(1)
     public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
-        // Используем явный конфигуратор вместо applyDefaultSecurity (который может отсутствовать)
         OAuth2AuthorizationServerConfigurer authorizationServerConfigurer = new OAuth2AuthorizationServerConfigurer();
         http.apply(authorizationServerConfigurer)
-                .oidc(Customizer.withDefaults());   // включаем OpenID Connect
+                .oidc(Customizer.withDefaults());
 
-        // Ограничиваем этот фильтр только эндпоинтами авторизационного сервера
         http.securityMatcher(authorizationServerConfigurer.getEndpointsMatcher())
                 .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
                 .csrf(csrf -> csrf.ignoringRequestMatchers(authorizationServerConfigurer.getEndpointsMatcher()));
@@ -51,14 +49,26 @@ public class AuthorizationServerConfig {
 
     @Bean
     public RegisteredClientRepository registeredClientRepository(PasswordEncoder passwordEncoder) {
-        RegisteredClient client = RegisteredClient.withId(UUID.randomUUID().toString())
+        RegisteredClient clientForWriting = RegisteredClient.withId(UUID.randomUUID().toString())
                 .clientId("animalshop-client")
                 .clientSecret(passwordEncoder.encode("secret123"))
                 .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
                 .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
+                .scope("read")
                 .scope("write")
                 .build();
-        return new InMemoryRegisteredClientRepository(client);
+
+        RegisteredClient clientForDeleting = RegisteredClient.withId(UUID.randomUUID().toString())
+                .clientId("animalshop-client-writtable")
+                .clientSecret(passwordEncoder.encode("123"))
+                .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
+                .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
+                .scope("read")
+                .scope("write")
+                .scope("delete")
+                .build();
+
+        return new InMemoryRegisteredClientRepository(clientForWriting, clientForDeleting);
     }
 
     @Bean

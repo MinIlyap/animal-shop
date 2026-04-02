@@ -58,24 +58,20 @@ public class OrderService {
             username = ((UserDetails) principal).getUsername();
         } else if (principal instanceof Jwt) {
             Jwt jwt = (Jwt) principal;
-            // Попробуем извлечь username из стандартного claim "sub"
             username = jwt.getSubject();
             if (username == null) {
-                // Если sub отсутствует, попробуем другой распространённый claim
                 username = jwt.getClaim("user_name");
             }
             if (username == null) {
-                // Если используется Client Credentials, информации о пользователе нет
                 throw new RuntimeException("JWT does not contain user identifier (sub or user_name claim)");
             }
         } else {
             throw new RuntimeException("Unsupported principal type: " + principal.getClass());
         }
 
-        // Ищем пользователя по username (или email) в базе
         String finalUsername = username;
         return userRepo.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found with username: " + finalUsername));
+                .orElse(null);
     }
 
     private void sendOrderConfirmation(Order order) {
