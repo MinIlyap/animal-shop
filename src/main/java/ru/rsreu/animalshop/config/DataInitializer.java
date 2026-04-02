@@ -2,11 +2,12 @@ package ru.rsreu.animalshop.config;
 
 import lombok.AllArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import ru.rsreu.animalshop.entity.Breed;
-import ru.rsreu.animalshop.entity.Category;
+import ru.rsreu.animalshop.entity.*;
 import ru.rsreu.animalshop.repository.BreedRepository;
 import ru.rsreu.animalshop.repository.CategoryRepository;
+import ru.rsreu.animalshop.repository.UserRepository;
 
 import java.util.List;
 
@@ -15,6 +16,8 @@ import java.util.List;
 public class DataInitializer implements CommandLineRunner {
     private final CategoryRepository categoryRepository;
     private final BreedRepository breedRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) throws Exception {
@@ -58,6 +61,19 @@ public class DataInitializer implements CommandLineRunner {
                         break;
                 }
             }
+        }
+
+        if (userRepository.findByEmail("admin@animalshop.ru").isEmpty()) {
+            User admin = new User(
+                    "admin@animalshop.ru",
+                    "admin",
+                    Gender.MALE
+            );
+
+            admin.setRole(Role.ADMIN);
+            admin.setPassword(passwordEncoder.encode("admin123"));
+            userRepository.save(admin);
+            System.out.println("Создан администратор: admin@animalshop.ru / admin123");
         }
     }
 }

@@ -1,25 +1,25 @@
 package ru.rsreu.animalshop.entity.mapping;
 
-import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.mapstruct.*;
 import ru.rsreu.animalshop.entity.Animal;
 import ru.rsreu.animalshop.entity.dto.AnimalForm;
 import ru.rsreu.animalshop.repository.BreedRepository;
 
-@Component
-@AllArgsConstructor
-public class AnimalMapper {
-    private final BreedRepository repository;
+@Mapper(componentModel = "spring")
+public interface AnimalMapper {
 
-    public Animal fromDTO(AnimalForm animalDTO) {
-        Animal animal = new Animal();
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "breed", ignore = true)
+    Animal fromForm(AnimalForm animalForm, @Context BreedRepository repository);
 
-        animal.setName(animalDTO.getName());
-        animal.setAge(animalDTO.getAge());
-        animal.setBreed(repository.findById(animalDTO.getBreedId())
-                .orElseThrow(() -> new IllegalArgumentException("Неверная категория")));
-        animal.setPrice(animalDTO.getPrice());
-
-        return animal;
+    @AfterMapping
+    default void enrichWithBreedData(AnimalForm animalForm,
+                                     @MappingTarget Animal animal,
+                                     @Context BreedRepository repository) {
+        animal.setBreed(repository.findById(animalForm.getBreedId())
+                .orElseThrow(() -> new IllegalArgumentException("Неправильная категория")));
     }
+
+    @Mapping(target = "breedId", expression = "java(animal.getBreed().getId())")
+    AnimalForm toForm(Animal animal);
 }

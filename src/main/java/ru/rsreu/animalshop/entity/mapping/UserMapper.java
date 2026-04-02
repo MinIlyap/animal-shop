@@ -1,27 +1,21 @@
 package ru.rsreu.animalshop.entity.mapping;
 
-import lombok.AllArgsConstructor;
+import org.mapstruct.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Component;
-import ru.rsreu.animalshop.entity.Role;
 import ru.rsreu.animalshop.entity.User;
 import ru.rsreu.animalshop.entity.dto.UserRegistrationDTO;
 
-@Component
-@AllArgsConstructor
-public class UserMapper {
-    private final PasswordEncoder encoder;
+@Mapper(componentModel = "spring")
+public interface UserMapper {
 
-    public User fromDTO(UserRegistrationDTO dto) {
-        User user = new User();
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "password", ignore = true)
+    User fromDTO(UserRegistrationDTO dto, @Context PasswordEncoder encoder);
 
-        user.setEmail(dto.getEmail());
+    @AfterMapping
+    default void encodePassword(UserRegistrationDTO dto,
+                                @MappingTarget User user,
+                                @Context PasswordEncoder encoder) {
         user.setPassword(encoder.encode(dto.getPassword()));
-        user.setUsername(dto.getUsername());
-        user.setGender(dto.getGender());
-        System.out.println(dto.getGender());
-        user.setRole(Role.USER);
-
-        return user;
     }
 }

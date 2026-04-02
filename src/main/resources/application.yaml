@@ -26,6 +26,7 @@ app:
     enabled: false
     email-from: "dev@animalshop.local"
 
+
 ---
 spring:
   config:

@@ -14,7 +14,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class AnimalForm {
-    @NotBlank(message = "Имя не может быть пустым")
+    @NotBlank(message = "Имя не должно быть пустым")
     private String name;
 
     @NotNull(message = "Возраст должен быть указан")

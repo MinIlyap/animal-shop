@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма породы</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1 th:text="${breedForm == null} ? 'Новая порода' : 'Редактирование породы'"></h1>
+
+<form th:action="@{${actionUrl}}" th:object="${breedForm}" method="post">
+    <div>
+        <label for="name">Название породы:</label>
+        <input type="text" id="name" th:field="*{name}" required>
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
+    </div>
+    <div>
+        <label for="category">Категория:</label>
+        <select id="category" th:field="*{categoryId}" required>
+            <option value="">-- Выберите категорию --</option>
+            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}">Категория</option>
+        </select>
+        <span th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}" style="color: red;"></span>
+    </div>
+    <button type="submit">Сохранить</button>
+    <a href="/admin/breeds">Отмена</a>
+</form>
+</body>
+</html>

@@ -3,6 +3,7 @@ package ru.rsreu.animalshop.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
@@ -23,11 +24,11 @@ public class Category {
     @Setter
     private String description;
 
-    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Breed> breeds;
-
     public Category(String name, String description) {
         this.name = name;
         this.description = description;
     }
+
+    @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Breed> breeds;
 }

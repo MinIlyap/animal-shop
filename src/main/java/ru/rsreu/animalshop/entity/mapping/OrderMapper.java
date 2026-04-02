@@ -1,26 +1,27 @@
 package ru.rsreu.animalshop.entity.mapping;
 
-import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.mapstruct.*;
 import ru.rsreu.animalshop.entity.Order;
 import ru.rsreu.animalshop.entity.dto.OrderForm;
 import ru.rsreu.animalshop.repository.AnimalRepository;
 
 import java.time.LocalDateTime;
 
-@Component
-@AllArgsConstructor
-public class OrderMapper {
-    private final AnimalRepository repository;
+@Mapper(componentModel = "spring")
+public interface OrderMapper {
 
-    public Order fromDTO(OrderForm orderDTO) {
-        Order order = new Order();
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "animal", ignore = true)
+    @Mapping(target = "orderDate", ignore = true)
+    Order fromForm(OrderForm orderForm, @Context AnimalRepository repository);
 
-        order.setQuantity(orderDTO.getQuantity());
+    @AfterMapping
+    default void enrichWithAnimalData(OrderForm orderForm,
+                                     @MappingTarget Order order,
+                                     @Context AnimalRepository repository) {
+
         order.setOrderDate(LocalDateTime.now());
-        order.setAnimal(repository.findById(orderDTO.getAnimalId())
+        order.setAnimal(repository.findById(orderForm.getAnimalId())
                 .orElseThrow(() -> new IllegalArgumentException("Такого животного не существует")));
-
-        return order;
     }
 }
