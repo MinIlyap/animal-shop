@@ -5,6 +5,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer;
 
+import java.util.List;
+
 @Configuration
 public class TokenCustomizerConfig {
 
@@ -12,10 +14,7 @@ public class TokenCustomizerConfig {
     public OAuth2TokenCustomizer<JwtEncodingContext> tokenCustomizer() {
         return context -> {
             if (context.getAuthorizationGrantType().getValue().equals("client_credentials")) {
-                // Для client credentials можно добавить фиксированный user_id,
-                // либо извлечь его из каких-то настроек (например, из клиентской конфигурации)
-                context.getClaims().claim("user_id", 1L); // замените на реальный идентификатор
-                context.getClaims().claim("user_name", "system"); // опционально
+                context.getClaims().claim("roles", List.of("ADMIN"));
             }
         };
     }
