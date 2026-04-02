@@ -3,6 +3,7 @@ package ru.rsreu.animalshop.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
 import java.util.List;
@@ -25,11 +26,11 @@ public class Breed {
     @Setter
     private Category category;
 
-    @OneToMany(mappedBy = "breed")
-    private List<Animal> animals;
-
     public Breed(String name, Category category) {
         this.name = name;
         this.category = category;
     }
+
+    @OneToMany(mappedBy = "breed")
+    private List<Animal> animals;
 }

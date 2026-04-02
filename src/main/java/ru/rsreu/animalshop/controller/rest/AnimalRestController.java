@@ -42,7 +42,7 @@ public class AnimalRestController {
 
     @PostMapping
     public ResponseEntity<AnimalResponse> createAnimal(@RequestBody AnimalForm animal) {
-        Animal saved = animalRepository.save(animalMapper.fromDTO(animal));
+        Animal saved = animalRepository.save(animalMapper.fromForm(animal, breedRepository));
 
         return ResponseEntity.status(HttpStatus.CREATED).body(animalMapper.toResponse(saved));
     }

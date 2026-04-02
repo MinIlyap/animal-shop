@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма животного</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1 th:text="${animalForm == null} ? 'Новое животное' : 'Редактирование животного'"></h1>
+
+<form th:action="@{${actionUrl}}" th:object="${animalForm}" method="post">
+    <div>
+        <label for="name">Имя:</label>
+        <input type="text" id="name" th:field="*{name}" required>
+        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
+    </div>
+    <div>
+        <label for="age">Возраст (лет):</label>
+        <input type="number" id="age" th:field="*{age}" min="0" required>
+        <span th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="color: red;"></span>
+    </div>
+    <div>
+        <label for="price">Цена (руб.):</label>
+        <input type="number" step="0.01" id="price" th:field="*{price}" min="0" required>
+        <span th:if="${#fields.hasErrors('price')}" th:errors="*{price}" style="color: red;"></span>
+    </div>
+    <div>
+        <label for="breedId">Порода:</label>
+        <select id="breedId" th:field="*{breedId}" required>
+            <option value="">-- Выберите --</option>
+            <option th:each="breed : ${breeds}" th:value="${breed.id}" th:text="${breed.name} + ' (' + ${breed.category.name} + ')'">Порода</option>
+        </select>
+        <span th:if="${#fields.hasErrors('breedId')}" th:errors="*{breedId}" style="color: red;"></span>
+    </div>
+    <button type="submit">Сохранить</button>
+    <a href="/admin/animals">Отмена</a>
+</form>
+</body>
+</html>

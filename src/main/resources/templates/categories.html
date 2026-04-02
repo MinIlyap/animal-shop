@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление категориями</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Категории животных</h1>
+<a href="/admin/categories/add">Добавить категорию</a>
+<table>
+    <thead>
+    <tr>
+        <th>Название</th>
+        <th>Описание</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="cat : ${categories}">
+        <td th:text="${cat.name}">Кошки</td>
+        <td th:text="${cat.description}">...</td>
+        <td>
+            <a th:href="@{/admin/categories/edit/{id}(id=${cat.id})}">Редактировать</a>
+            <a th:href="@{/admin/categories/delete/{id}(id=${cat.id})}" onclick="return confirm('Удалить?')">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a href="/admin">Назад</a>
+</body>
+</html>
