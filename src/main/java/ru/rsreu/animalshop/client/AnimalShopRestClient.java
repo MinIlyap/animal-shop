@@ -1,9 +1,12 @@
 package ru.rsreu.animalshop.client;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
 import org.springframework.stereotype.Component;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import ru.rsreu.animalshop.entity.dto.AnimalForm;
 import ru.rsreu.animalshop.entity.dto.AnimalResponse;
@@ -17,42 +20,51 @@ import java.util.Map;
 public class AnimalShopRestClient implements CommandLineRunner {
 
     private final RestTemplate restTemplate = new RestTemplate();
-    private final String baseUrl = "http://localhost:8080";
-    private static final String CLIENT_ID = "animalshop-client";
-    private static final String CLIENT_SECRET = "secret123";
+    private final String apiBaseUrl = "http://localhost:8080";
+
+    @Value("${oauth2.token-uri}")
+    private String tokenUri;
+
+    @Value("${oauth2.client-id}")
+    private String clientId;
+
+    @Value("${oauth2.client-secret}")
+    private String clientSecret;
+
+    @Value("${oauth2.scope}")
+    private String scope;
 
     private String accessToken;
 
     @Override
-    public void run(String... args) throws Exception {
+    public void run(String... args) {
         System.out.println("=== Animal Shop OAuth2 REST Client Demo ===\n");
 
-        // 1. Получаем токен
-        obtainAccessToken();
-
         try {
-            System.out.println("--- GET /api/animals ---");
-            List<AnimalResponse> animals = getAllAnimals();
-            animals.forEach(a -> System.out.println("ID: " + a.getId() + " | " + a.getName() + " | " + a.getPrice() + " руб."));
+            obtainAccessToken();
 
-            System.out.println("\n--- POST /api/animals ---");
+            System.out.println("--- GET /api/animals (public) ---");
+            List<AnimalResponse> animals = getAllAnimals();
+            animals.forEach(a -> System.out.println(a.getName() + " | " + a.getPrice() + " руб."));
+
+            System.out.println("\n--- POST /api/animals (requires ADMIN role) ---");
             AnimalForm newAnimal = createTestAnimal();
             AnimalResponse created = createAnimal(newAnimal);
             System.out.println("Создано: " + created.getName() + " (ID: " + created.getId() + ")");
 
             System.out.println("\n--- PUT /api/animals/" + created.getId() + " ---");
-            newAnimal.setPrice(1800.0);
+            newAnimal.setPrice(30000.0);
             AnimalResponse updated = updateAnimal(created.getId(), newAnimal);
-            System.out.println("Обновлено. Новая цена: " + updated.getPrice());
+            System.out.println("Цена обновлена: " + updated.getPrice());
 
             System.out.println("\n--- DELETE /api/animals/" + created.getId() + " ---");
             deleteAnimal(created.getId());
             System.out.println("Животное удалено");
 
-            System.out.println("\n--- POST /api/orders ---");
-            OrderForm orderForm = new OrderForm(5L, 2);
+            System.out.println("\n--- POST /api/orders (requires authenticated) ---");
+            OrderForm orderForm = new OrderForm(1L, 2);
             OrderResponse order = createOrder(orderForm);
-            System.out.println("Заказ создан! ID: " + order.getId());
+            System.out.println("Заказ создан: ID=" + order.getId());
 
         } catch (Exception e) {
             System.err.println("Ошибка: " + e.getMessage());
@@ -60,22 +72,20 @@ public class AnimalShopRestClient implements CommandLineRunner {
         }
     }
 
-    // Получение токена через Client Credentials Grant
     private void obtainAccessToken() {
-        String tokenUrl = baseUrl + "/oauth2/token";
-
         HttpHeaders headers = new HttpHeaders();
-        headers.setBasicAuth(CLIENT_ID, CLIENT_SECRET);
+        headers.setBasicAuth(clientId, clientSecret);
         headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
 
-        String body = "grant_type=client_credentials&scope=write";
+        MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
+        body.add("grant_type", "client_credentials");
+        body.add("scope", scope);
 
-        HttpEntity<String> request = new HttpEntity<>(body, headers);
+        HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(body, headers);
 
-        Map<String, Object> response = restTemplate.postForObject(tokenUrl, request, Map.class);
-
+        Map<String, Object> response = restTemplate.postForObject(tokenUri, request, Map.class);
         this.accessToken = (String) response.get("access_token");
-        System.out.println("Access Token получен успешно (тип: " + response.get("token_type") + ")");
+        System.out.println("Access token получен");
     }
 
     private HttpHeaders createAuthHeaders() {
@@ -86,11 +96,10 @@ public class AnimalShopRestClient implements CommandLineRunner {
         return headers;
     }
 
-    // ====================== REST методы ======================
-
+    // ================== Animals ==================
     private List<AnimalResponse> getAllAnimals() {
         ResponseEntity<List<AnimalResponse>> response = restTemplate.exchange(
-                baseUrl + "/api/animals",
+                apiBaseUrl + "/api/animals",
                 HttpMethod.GET,
                 null,
                 new ParameterizedTypeReference<>() {}
@@ -101,26 +110,44 @@ public class AnimalShopRestClient implements CommandLineRunner {
     private AnimalResponse createAnimal(AnimalForm animalForm) {
         HttpEntity<AnimalForm> request = new HttpEntity<>(animalForm, createAuthHeaders());
         ResponseEntity<AnimalResponse> response = restTemplate.exchange(
-                baseUrl + "/api/animals", HttpMethod.POST, request, AnimalResponse.class);
+                apiBaseUrl + "/api/animals",
+                HttpMethod.POST,
+                request,
+                AnimalResponse.class
+        );
         return response.getBody();
     }
 
     private AnimalResponse updateAnimal(Long id, AnimalForm animalForm) {
         HttpEntity<AnimalForm> request = new HttpEntity<>(animalForm, createAuthHeaders());
         ResponseEntity<AnimalResponse> response = restTemplate.exchange(
-                baseUrl + "/api/animals/" + id, HttpMethod.PUT, request, AnimalResponse.class);
+                apiBaseUrl + "/api/animals/" + id,
+                HttpMethod.PUT,
+                request,
+                AnimalResponse.class
+        );
         return response.getBody();
     }
 
     private void deleteAnimal(Long id) {
         HttpEntity<Void> request = new HttpEntity<>(createAuthHeaders());
-        restTemplate.exchange(baseUrl + "/api/animals/" + id, HttpMethod.DELETE, request, Void.class);
+        restTemplate.exchange(
+                apiBaseUrl + "/api/animals/" + id,
+                HttpMethod.DELETE,
+                request,
+                Void.class
+        );
     }
 
+    // ================== Orders ==================
     private OrderResponse createOrder(OrderForm orderForm) {
         HttpEntity<OrderForm> request = new HttpEntity<>(orderForm, createAuthHeaders());
         ResponseEntity<OrderResponse> response = restTemplate.exchange(
-                baseUrl + "/api/orders", HttpMethod.POST, request, OrderResponse.class);
+                apiBaseUrl + "/api/orders",
+                HttpMethod.POST,
+                request,
+                OrderResponse.class
+        );
         return response.getBody();
     }
 

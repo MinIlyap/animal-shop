@@ -36,16 +36,14 @@ public class User {
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     @Setter
-    private Role role;
+    private Role role = Role.USER;
+
+    public User(String email, String username, Gender gender) {
+        this.email = email;
+        this.username = username;
+        this.gender = gender;
+    }
 
     @OneToMany(mappedBy = "user")
     private List<Order> orders;
-
-    public User(String email, String password, String username, Gender gender, Role role) {
-        this.email = email;
-        this.password = password;
-        this.username = username;
-        this.gender = gender;
-        this.role = role;
-    }
 }

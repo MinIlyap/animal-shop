@@ -11,6 +11,7 @@ import ru.rsreu.animalshop.entity.Order;
 import ru.rsreu.animalshop.entity.User;
 import ru.rsreu.animalshop.entity.dto.OrderForm;
 import ru.rsreu.animalshop.entity.mapping.OrderMapper;
+import ru.rsreu.animalshop.repository.AnimalRepository;
 import ru.rsreu.animalshop.repository.OrderRepository;
 import ru.rsreu.animalshop.repository.UserRepository;
 
@@ -21,9 +22,10 @@ public class OrderService {
     private final OrderRepository orderRepo;
     private final UserRepository userRepo;
     private final AppProperties appProperties;
+    private final AnimalRepository animalRepository;
 
     public Order processOrder(OrderForm orderForm) {
-        Order processingOrder = orderMapper.fromDTO(orderForm);
+        Order processingOrder = orderMapper.fromForm(orderForm, animalRepository);
 
         double priceAfterDiscount = processingOrder.getAnimal().getPrice()
                 * (1 - appProperties.getShop().getDefaultDiscount());

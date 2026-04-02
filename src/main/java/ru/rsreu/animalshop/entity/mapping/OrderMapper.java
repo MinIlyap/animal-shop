@@ -1,7 +1,6 @@
 package ru.rsreu.animalshop.entity.mapping;
 
-import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.mapstruct.*;
 import ru.rsreu.animalshop.entity.Order;
 import ru.rsreu.animalshop.entity.dto.OrderForm;
 import ru.rsreu.animalshop.entity.dto.OrderResponse;
@@ -9,29 +8,26 @@ import ru.rsreu.animalshop.repository.AnimalRepository;
 
 import java.time.LocalDateTime;
 
-@Component
-@AllArgsConstructor
-public class OrderMapper {
-    private final AnimalRepository repository;
+@Mapper(componentModel = "spring")
+public interface OrderMapper {
 
-    public Order fromDTO(OrderForm orderDTO) {
-        return new Order(
-                orderDTO.getQuantity(),
-                LocalDateTime.now(),
-                repository.findById(orderDTO.getAnimalId())
-                        .orElseThrow(() -> new IllegalArgumentException("Такого животного не существует"))
-        );
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "animal", ignore = true)
+    @Mapping(target = "orderDate", ignore = true)
+    Order fromForm(OrderForm orderForm, @Context AnimalRepository repository);
+
+    @AfterMapping
+    default void enrichWithAnimalData(OrderForm orderForm,
+                                     @MappingTarget Order order,
+                                     @Context AnimalRepository repository) {
+
+        order.setOrderDate(LocalDateTime.now());
+        order.setAnimal(repository.findById(orderForm.getAnimalId())
+                .orElseThrow(() -> new IllegalArgumentException("Такого животного не существует")));
     }
 
-    public OrderResponse toResponse(Order order) {
-        return new OrderResponse(
-                order.getId(),
-                order.getOrderDate(),
-                order.getQuantity(),
-                order.getTotalPrice(),
-                order.getAnimal().getName(),
-                order.getUser().getUsername(),
-                order.getUser().getEmail()
-        );
-    }
+    @Mapping(target = "animalName", expression = "java(order.getAnimal().getName())")
+    @Mapping(target = "customerName", expression = "java(order.getUser().getUsername())")
+    @Mapping(target = "email", expression = "java(order.getUser().getEmail())")
+    OrderResponse toResponse(Order order);
 }

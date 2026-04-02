@@ -1,6 +1,7 @@
 package ru.rsreu.animalshop.service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import ru.rsreu.animalshop.entity.dto.UserRegistrationDTO;
 import ru.rsreu.animalshop.entity.mapping.UserMapper;
@@ -10,7 +11,8 @@ import ru.rsreu.animalshop.repository.UserRepository;
 @AllArgsConstructor
 public class UserService {
     private final UserRepository userRepo;
-    private final UserMapper mapper;
+    private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
     public void register(UserRegistrationDTO dto) {
         if (userRepo.existsByEmail(dto.getEmail())) {
@@ -21,6 +23,6 @@ public class UserService {
             throw new IllegalArgumentException("Пароли не совпадают");
         }
 
-        userRepo.save(mapper.fromDTO(dto));
+        userRepo.save(userMapper.fromDTO(dto, passwordEncoder));
     }
 }

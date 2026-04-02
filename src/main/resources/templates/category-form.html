@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма категории</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1 th:text="${categoryForm == null} ? 'Новая категория' : 'Редактирование категории'">Форма</h1>
+<form th:action="@{${actionUrl}}" th:object="${categoryForm}" method="post">
+    <div>
+        <label for="name">Название:</label>
+        <input type="text" id="name" th:field="*{name}" required>
+    </div>
+    <div>
+        <label for="description">Описание:</label>
+        <textarea id="description" th:field="*{description}"></textarea>
+    </div>
+    <button type="submit">Сохранить</button>
+</form>
+<a href="/admin/categories">Отмена</a>
+</body>
+</html>

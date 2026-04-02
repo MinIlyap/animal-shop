@@ -1,5 +1,6 @@
 package ru.rsreu.animalshop.controller.rest;
 
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -41,12 +42,13 @@ public class AnimalRestController {
 
     @PostMapping
     public ResponseEntity<AnimalResponse> createAnimal(@RequestBody AnimalForm animal) {
-        Animal saved = animalRepository.save(animalMapper.fromDTO(animal));
+        Animal saved = animalRepository.save(animalMapper.fromForm(animal, breedRepository));
 
         return ResponseEntity.status(HttpStatus.CREATED).body(animalMapper.toResponse(saved));
     }
 
     @PutMapping("/{id}")
+    @Transactional
     public ResponseEntity<AnimalResponse> updateAnimal(@PathVariable Long id, @RequestBody AnimalForm animalDetails) {
         Animal animal = animalRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Animal not found with id: " + id));
@@ -57,8 +59,7 @@ public class AnimalRestController {
         animal.setBreed(breedRepository.findById(animalDetails.getBreedId())
                 .orElseThrow(() -> new RuntimeException("Нет такой породы")));
 
-        Animal updated = animalRepository.save(animal);
-        return ResponseEntity.ok(animalMapper.toResponse(updated));
+        return ResponseEntity.ok(animalMapper.toResponse(animal));
     }
 
     @DeleteMapping("/{id}")
