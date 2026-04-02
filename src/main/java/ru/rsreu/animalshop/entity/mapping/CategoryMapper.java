@@ -4,6 +4,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import ru.rsreu.animalshop.entity.Category;
 import ru.rsreu.animalshop.entity.dto.CategoryForm;
+import ru.rsreu.animalshop.entity.dto.CategoryResponse;
 
 @Mapper(componentModel = "spring")
 public interface CategoryMapper {
@@ -12,4 +13,6 @@ public interface CategoryMapper {
     Category fromForm(CategoryForm form);
 
     CategoryForm toDTO(Category category);
+
+    CategoryResponse toResponse(Category category);
 }
