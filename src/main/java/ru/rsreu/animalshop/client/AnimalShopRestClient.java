@@ -1,6 +1,5 @@
 package ru.rsreu.animalshop.client;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
@@ -22,29 +21,26 @@ public class AnimalShopRestClient implements CommandLineRunner {
 
     private final RestTemplate restTemplate = new RestTemplate();
     private final String apiBaseUrl = "http://localhost:8080";
+    private final String tokenUri = "/oauth2/token";
 
-    @Value("${oauth2.token-uri}")
-    private String tokenUri;
+    private final String firstClientId = "animalshop-client";
+    private final String firstClientSecret = "secret123";
+    private final String firstClientScope = "read write";
 
-    @Value("${oauth2.client-id}")
-    private String clientId;
-
-    @Value("${oauth2.client-secret}")
-    private String clientSecret;
-
-    @Value("${oauth2.scope}")
-    private String scope;
+    private final String secondClientId = "animalshop-client-writtable";
+    private final String secondClientSecret = "123";
+    private final String secondClientScope = "read write delete";
 
     private String accessToken;
 
     @Override
     public void run(String... args) {
-        System.out.println("=== Animal Shop OAuth2 REST Client Demo ===\n");
+        System.out.println("Animal Shop OAuth2 REST Client Demo\n");
 
         try {
-            obtainAccessToken(clientId, clientSecret, scope);
+            obtainAccessToken(firstClientId, firstClientSecret, firstClientScope);
 
-            System.out.println("--- GET /api/animals (public) ---");
+            System.out.println("--- GET /api/animals (requires scope 'read') ---");
             List<AnimalResponse> animals = getAllAnimals();
             if (animals.isEmpty()) {
                 System.out.println("Список животных пуст");
@@ -52,7 +48,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
                 animals.forEach(a -> System.out.println(a.getName() + " | " + a.getPrice() + " руб."));
             }
 
-            System.out.println("\n--- POST /api/animals (requires ADMIN role) ---");
+            System.out.println("\n--- POST /api/animals (requires scope 'read' and 'write') ---");
             AnimalForm newAnimal = createTestAnimal();
             AnimalResponse created = createAnimal(newAnimal);
             System.out.println("Создано: " + created.getName() + " (ID: " + created.getId() + ", цена: " + created.getPrice() + " руб.)");
@@ -62,13 +58,13 @@ public class AnimalShopRestClient implements CommandLineRunner {
             AnimalResponse updated = updateAnimal(created.getId(), newAnimal);
             System.out.println("Цена обновлена: " + updated.getPrice() + " руб.");
 
-            obtainAccessToken("animalshop-client-writtable", "123", "read write delete");
+            obtainAccessToken(secondClientId, secondClientSecret, secondClientScope);
 
-            System.out.println("\n--- DELETE /api/animals/" + created.getId() + " ---");
+            System.out.println("\n--- DELETE /api/animals/ (requires scope 'read', 'write' and 'delete')" + created.getId() + " ---");
             deleteAnimal(created.getId());
             System.out.println("Животное удалено");
 
-            System.out.println("\n--- POST /api/orders (requires authenticated) ---");
+            System.out.println("\n--- POST /api/orders (requires scope 'read' and 'write') ---");
             OrderForm orderForm = new OrderForm(3L, 2);
             OrderResponse order = createOrder(orderForm);
             System.out.println("Заказ создан: ID=" + order.getId() + ", сумма=" + order.getTotalPrice());
@@ -93,7 +89,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
         HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(body, headers);
 
         try {
-            Map<String, Object> response = restTemplate.postForObject(tokenUri, request, Map.class);
+            Map<String, Object> response = restTemplate.postForObject(apiBaseUrl + tokenUri, request, Map.class);
             if (response == null || !response.containsKey("access_token")) {
                 throw new RuntimeException("Не удалось получить access token: ответ не содержит access_token");
             }
@@ -109,6 +105,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(List.of(MediaType.APPLICATION_JSON));
         headers.setBearerAuth(accessToken);
+
         return headers;
     }
 
@@ -119,6 +116,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
                 null,
                 new ParameterizedTypeReference<>() {}
         );
+
         return response.getBody();
     }
 
@@ -130,6 +128,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
                 request,
                 AnimalResponse.class
         );
+
         return response.getBody();
     }
 
@@ -141,6 +140,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
                 request,
                 AnimalResponse.class
         );
+
         return response.getBody();
     }
 
@@ -162,6 +162,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
                 request,
                 OrderResponse.class
         );
+
         return response.getBody();
     }
 
@@ -171,6 +172,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
         form.setAge(4);
         form.setBreedId(3L);
         form.setPrice(45000.0);
+
         return form;
     }
 }
