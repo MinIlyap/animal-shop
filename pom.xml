@@ -9,10 +9,10 @@
         <relativePath/>
     </parent>
     <groupId>ru.rsreu</groupId>
-    <artifactId>animal-shop</artifactId>
+    <artifactId>animalForm-shop</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>animal-shop</name>
-    <description>animal-shop</description>
+    <name>animalForm-shop</name>
+    <description>animalForm-shop</description>
     <url/>
     <licenses>
         <license/>

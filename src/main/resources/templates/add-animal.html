@@ -7,7 +7,7 @@
 <body>
 <h1>Добавить новое животное</h1>
 
-<form action="#" th:action="@{/animals/add}" th:object="${animal}" method="post">
+<form action="#" th:action="@{/animals/add}" th:object="${animalForm}" method="post">
     <div>
         <label for="name">Имя:</label>
         <input type="text" id="name" th:field="*{name}">

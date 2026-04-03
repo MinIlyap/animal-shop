@@ -13,7 +13,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Animal {
+public class AnimalForm {
     @NotBlank(message = "Имя не должно быть пустым")
     private String name;
 

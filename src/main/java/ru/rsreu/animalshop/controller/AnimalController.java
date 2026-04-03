@@ -7,7 +7,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import ru.rsreu.animalshop.model.Animal;
+import ru.rsreu.animalshop.model.AnimalForm;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,25 +16,25 @@ import java.util.List;
 @RequestMapping("/animals")
 public class AnimalController {
 
-    private static List<Animal> animals = new ArrayList<>();
+    private static List<AnimalForm> animalForms = new ArrayList<>();
 
     @GetMapping("/add")
     public String showAddForm(Model model) {
-        model.addAttribute("animal", new Animal());
+        model.addAttribute("animalForm", new AnimalForm());
         return "add-animal";
     }
 
     @PostMapping("/add")
-    public String addAnimal(@Valid Animal animal, BindingResult result, Model model) {
+    public String addAnimal(@Valid AnimalForm animalForm, BindingResult result, Model model) {
         if (result.hasErrors()) {
             return "add-animal";
         }
 
-        animals.add(animal);
+        animalForms.add(animalForm);
         return "redirect:/";
     }
 
-    public static List<Animal> getAnimals() {
-        return AnimalController.animals;
+    public static List<AnimalForm> getAnimals() {
+        return AnimalController.animalForms;
     }
 }
