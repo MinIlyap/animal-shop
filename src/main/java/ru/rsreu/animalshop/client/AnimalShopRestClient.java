@@ -60,7 +60,7 @@ public class AnimalShopRestClient implements CommandLineRunner {
 
             obtainAccessToken(secondClientId, secondClientSecret, secondClientScope);
 
-            System.out.println("\n--- DELETE /api/animals/ (requires scope 'read', 'write' and 'delete')" + created.getId() + " ---");
+            System.out.println("\n--- DELETE /api/animals/" + created.getId() + " (requires scope 'read', 'write' and 'delete')---");
             deleteAnimal(created.getId());
             System.out.println("Животное удалено");
 

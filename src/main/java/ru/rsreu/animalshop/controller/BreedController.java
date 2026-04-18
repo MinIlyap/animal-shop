@@ -1,7 +1,7 @@
 package ru.rsreu.animalshop.controller;
 
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -12,7 +12,7 @@ import ru.rsreu.animalshop.service.CategoryService;
 
 @Controller
 @RequestMapping("/admin/breeds")
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class BreedController {
     private final BreedService breedService;
     private final CategoryService categoryService;

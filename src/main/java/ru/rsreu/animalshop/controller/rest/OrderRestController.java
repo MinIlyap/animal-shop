@@ -1,6 +1,6 @@
 package ru.rsreu.animalshop.controller.rest;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,10 +13,9 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/orders")
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class OrderRestController {
     private final OrderService orderService;
-
 
     @GetMapping
     public ResponseEntity<List<OrderResponse>> getOrdersForCurrentUser() {

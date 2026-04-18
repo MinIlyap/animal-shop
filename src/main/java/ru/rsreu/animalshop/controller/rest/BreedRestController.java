@@ -1,7 +1,7 @@
 package ru.rsreu.animalshop.controller.rest;
 
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/breeds")
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class BreedRestController {
     private final BreedService breedService;
 

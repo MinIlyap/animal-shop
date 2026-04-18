@@ -77,7 +77,7 @@ public class OrderService {
         }
 
         String finalUsername = username;
-        return userRepo.findByUsername(username)
+        return userRepo.findByEmail(username)
                 .orElse(null);
     }
 

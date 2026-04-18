@@ -32,20 +32,6 @@ import java.util.UUID;
 public class AuthorizationServerConfig {
 
     @Bean
-    @Order(1)
-    public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
-        OAuth2AuthorizationServerConfigurer authorizationServerConfigurer = new OAuth2AuthorizationServerConfigurer();
-        http.apply(authorizationServerConfigurer)
-                .oidc(Customizer.withDefaults());
-
-        http.securityMatcher(authorizationServerConfigurer.getEndpointsMatcher())
-                .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
-                .csrf(csrf -> csrf.ignoringRequestMatchers(authorizationServerConfigurer.getEndpointsMatcher()));
-
-        return http.build();
-    }
-
-    @Bean
     public RegisteredClientRepository registeredClientRepository(PasswordEncoder passwordEncoder) {
         RegisteredClient clientForWriting = RegisteredClient.withId(UUID.randomUUID().toString())
                 .clientId("animalshop-client")

@@ -1,6 +1,6 @@
 package ru.rsreu.animalshop.config;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -12,7 +12,7 @@ import ru.rsreu.animalshop.repository.UserRepository;
 import java.util.List;
 
 @Component
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
     private final CategoryRepository categoryRepository;
     private final BreedRepository breedRepository;

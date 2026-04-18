@@ -1,7 +1,7 @@
 package ru.rsreu.animalshop.controller;
 
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -12,7 +12,7 @@ import ru.rsreu.animalshop.service.BreedService;
 
 @Controller
 @RequestMapping("/admin/animals")
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class AnimalController {
     private final AnimalService animalService;
     private final BreedService breedService;
@@ -74,7 +74,7 @@ public class AnimalController {
         return "redirect:/admin/animals";
     }
 
-    @PostMapping("/delete/{id}")
+    @GetMapping("/delete/{id}")
     public String deleteAnimal(@PathVariable Long id) {
         animalService.deleteAnimal(id);
 

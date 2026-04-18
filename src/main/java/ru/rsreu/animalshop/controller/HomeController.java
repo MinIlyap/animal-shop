@@ -1,6 +1,6 @@
 package ru.rsreu.animalshop.controller;
 
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +13,7 @@ import java.util.List;
 
 @Controller
 @RequestMapping
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class HomeController {
     private final AnimalService animalService;
     private final AppProperties appProperties;

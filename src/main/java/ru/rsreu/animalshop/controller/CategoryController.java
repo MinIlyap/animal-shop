@@ -2,7 +2,7 @@ package ru.rsreu.animalshop.controller;
 
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,7 +13,7 @@ import ru.rsreu.animalshop.service.CategoryService;
 
 @Controller
 @RequestMapping("/admin/categories")
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class CategoryController {
     private final CategoryService categoryService;
 
