@@ -11,17 +11,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import ru.rsreu.animalshop.entity.Gender;
 import ru.rsreu.animalshop.entity.User;
 import ru.rsreu.animalshop.entity.dto.UserRegistrationDTO;
-import ru.rsreu.animalshop.repository.OrderRepository;
-import ru.rsreu.animalshop.repository.UserRepository;
+import ru.rsreu.animalshop.service.OrderService;
 import ru.rsreu.animalshop.service.UserService;
 
 @Controller
 @AllArgsConstructor
 public class UserController {
-
     private final UserService userService;
-    private final UserRepository userRepo;
-    private final OrderRepository orderRepo;
+    private final OrderService orderService;
 
     @GetMapping("/register")
     public String showRegistrationForm(Model model) {
@@ -56,11 +53,10 @@ public class UserController {
     @GetMapping("/profile")
     public String profile(Authentication authentication, Model model) {
         String email = authentication.getName();
-        User user = userRepo.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
+        User user = userService.getUserByEmail(email);
 
         model.addAttribute("user", user);
-        model.addAttribute("orders", orderRepo.findByUser_Id(user.getId()).orElse(null));
+        model.addAttribute("orders", orderService.getOrdersForUser(user));
 
         return "profile";
     }

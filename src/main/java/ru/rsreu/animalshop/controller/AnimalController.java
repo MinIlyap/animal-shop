@@ -6,23 +6,20 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import ru.rsreu.animalshop.entity.Animal;
 import ru.rsreu.animalshop.entity.dto.AnimalForm;
-import ru.rsreu.animalshop.entity.mapping.AnimalMapper;
-import ru.rsreu.animalshop.repository.AnimalRepository;
-import ru.rsreu.animalshop.repository.BreedRepository;
+import ru.rsreu.animalshop.service.AnimalService;
+import ru.rsreu.animalshop.service.BreedService;
 
 @Controller
 @RequestMapping("/admin/animals")
 @AllArgsConstructor
 public class AnimalController {
-    private final AnimalRepository animalRepository;
-    private final BreedRepository breedRepository;
-    private final AnimalMapper animalMapper;
+    private final AnimalService animalService;
+    private final BreedService breedService;
 
     @GetMapping
     public String listAnimals(Model model) {
-        model.addAttribute("animals", animalRepository.findAllByOrderByIdAsc());
+        model.addAttribute("animals", animalService.getAllAnimals());
 
         return "animals";
     }
@@ -30,7 +27,7 @@ public class AnimalController {
     @GetMapping("/add")
     public String showAddForm(Model model) {
         model.addAttribute("animalForm", new AnimalForm());
-        model.addAttribute("breeds", breedRepository.findAllByOrderByIdAsc());
+        model.addAttribute("breeds", breedService.getAllBreeds());
         model.addAttribute("actionUrl", "/admin/animals/add");
 
         return "animal-form";
@@ -41,24 +38,21 @@ public class AnimalController {
                             BindingResult result,
                             Model model) {
         if (result.hasErrors()) {
-            model.addAttribute("breeds", breedRepository.findAllByOrderByIdAsc());
+            model.addAttribute("breeds", breedService.getAllBreeds());
             return "animal-form";
         }
 
-        Animal animal = animalMapper.fromForm(animalForm, breedRepository);
-        animalRepository.save(animal);
+        animalService.saveAnimal(animalForm);
 
         return "redirect:/admin/animals";
     }
 
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
-        Animal animal = animalRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Животное не найдено"));
+        AnimalForm animalForm = animalService.getEditFormForAnimal(id);
 
-        AnimalForm animalForm = animalMapper.toForm(animal);
         model.addAttribute("animalForm", animalForm);
-        model.addAttribute("breeds", breedRepository.findAllByOrderByIdAsc());
+        model.addAttribute("breeds", breedService.getAllBreeds());
         model.addAttribute("actionUrl", "/admin/animals/edit/" + id);
 
         return "animal-form";
@@ -70,27 +64,19 @@ public class AnimalController {
                                BindingResult result,
                                Model model) {
         if (result.hasErrors()) {
-            model.addAttribute("breeds", breedRepository.findAllByOrderByIdAsc());
+            model.addAttribute("breeds", breedService.getAllBreeds());
             model.addAttribute("actionUrl", "/admin/animals/edit/" + id);
             return "animal-form";
         }
 
-        Animal animal = animalRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Животное не найдено: " + id));
-        animal.setName(animalForm.getName());
-        animal.setAge(animalForm.getAge());
-        animal.setPrice(animalForm.getPrice());
-        animal.setBreed(breedRepository.findById(animalForm.getBreedId())
-                .orElseThrow(() -> new IllegalArgumentException("Порода не найдена")));
-
-        animalRepository.save(animal);
+        animalService.updateAnimal(id, animalForm);
 
         return "redirect:/admin/animals";
     }
 
     @PostMapping("/delete/{id}")
     public String deleteAnimal(@PathVariable Long id) {
-        animalRepository.deleteById(id);
+        animalService.deleteAnimal(id);
 
         return "redirect:/admin/animals";
     }

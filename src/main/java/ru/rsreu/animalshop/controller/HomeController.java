@@ -7,23 +7,22 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import ru.rsreu.animalshop.config.AppProperties;
 import ru.rsreu.animalshop.entity.Animal;
-import ru.rsreu.animalshop.repository.AnimalRepository;
+import ru.rsreu.animalshop.service.AnimalService;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping
 @AllArgsConstructor
 public class HomeController {
-    private final AnimalRepository animalRepository;
+    private final AnimalService animalService;
     private final AppProperties appProperties;
 
     @GetMapping
     public String home(Model model) {
         int limit = appProperties.getShop().getMaxAnimalsPerPage();
 
-        List<Animal> animals = animalRepository.findAll().stream()
+        List<Animal> animals = animalService.getAllAnimals().stream()
                 .limit(limit)
                 .toList();
 

@@ -1,5 +1,6 @@
 package ru.rsreu.animalshop.service;
 
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -7,13 +8,17 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import ru.rsreu.animalshop.config.AppProperties;
+import ru.rsreu.animalshop.entity.Animal;
 import ru.rsreu.animalshop.entity.Order;
 import ru.rsreu.animalshop.entity.User;
 import ru.rsreu.animalshop.entity.dto.OrderForm;
+import ru.rsreu.animalshop.entity.dto.OrderResponse;
 import ru.rsreu.animalshop.entity.mapping.OrderMapper;
-import ru.rsreu.animalshop.repository.AnimalRepository;
 import ru.rsreu.animalshop.repository.OrderRepository;
 import ru.rsreu.animalshop.repository.UserRepository;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -22,10 +27,12 @@ public class OrderService {
     private final OrderRepository orderRepo;
     private final UserRepository userRepo;
     private final AppProperties appProperties;
-    private final AnimalRepository animalRepository;
+    private final AnimalService animalService;
 
     public Order processOrder(OrderForm orderForm) {
-        Order processingOrder = orderMapper.fromForm(orderForm, animalRepository);
+        Animal animal = animalService.getAnimal(orderForm.getAnimalId());
+
+        Order processingOrder = orderMapper.fromForm(orderForm, animal);
 
         double priceAfterDiscount = processingOrder.getAnimal().getPrice()
                 * (1 - appProperties.getShop().getDefaultDiscount());
@@ -77,5 +84,24 @@ public class OrderService {
     private void sendOrderConfirmation(Order order) {
         System.out.println("Отправка письма с " + appProperties.getNotification().getEmailFrom() +
                 " о заказе номер " + order.getId());
+    }
+
+    public List<Order> getOrdersForUser(User user) {
+        return orderRepo.findByUserId(user.getId());
+    }
+
+    public List<OrderResponse> getAllOrderResponsesForUser(User user) {
+        List<Order> orders = getOrdersForUser(user);
+
+        return orders.stream()
+                .map(orderMapper::toResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional
+    public OrderResponse saveOrder(OrderForm orderForm) {
+        Order order = processOrder(orderForm);
+
+        return orderMapper.toResponse(order);
     }
 }

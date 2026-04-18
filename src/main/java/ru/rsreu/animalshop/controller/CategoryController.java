@@ -9,19 +9,17 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import ru.rsreu.animalshop.entity.Category;
 import ru.rsreu.animalshop.entity.dto.CategoryForm;
-import ru.rsreu.animalshop.entity.mapping.CategoryMapper;
-import ru.rsreu.animalshop.repository.CategoryRepository;
+import ru.rsreu.animalshop.service.CategoryService;
 
 @Controller
 @RequestMapping("/admin/categories")
 @AllArgsConstructor
 public class CategoryController {
-    private final CategoryRepository categoryRepository;
-    private final CategoryMapper categoryMapper;
+    private final CategoryService categoryService;
 
     @GetMapping
     public String listCategories(Model model) {
-        model.addAttribute("categories", categoryRepository.findAllByOrderByIdAsc());
+        model.addAttribute("categories", categoryService.getAllCategories());
 
         return "categories";
     }
@@ -39,21 +37,20 @@ public class CategoryController {
                               BindingResult result,
                               Model model) {
         if (result.hasErrors()) {
-            model.addAttribute("categories", categoryRepository.findAllByOrderByIdAsc());
+            model.addAttribute("categories", categoryService.getAllCategories());
             return "category-form";
         }
 
-        categoryRepository.save(categoryMapper.fromForm(categoryForm));
+        categoryService.saveCategory(categoryForm);
 
         return "redirect:/admin/categories";
     }
 
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
-        Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Invalid category id: " + id));
+        Category category = categoryService.getCategory(id);
 
-        model.addAttribute("categoryForm", categoryMapper.toDTO(category));
+        model.addAttribute("categoryForm", categoryService.getCategoryEditForm(id));
         model.addAttribute("actionUrl", category.getId() == null ?
                 "/admin/categories/add" : "/admin/categories/edit/" + category.getId());
 
@@ -67,21 +64,18 @@ public class CategoryController {
                                  BindingResult result,
                                  Model model) {
         if (result.hasErrors()) {
-            model.addAttribute("categories", categoryRepository.findAllByOrderByIdAsc());
+            model.addAttribute("categories", categoryService.getAllCategories());
             return "category-form";
         }
 
-        Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Invalid category id"));
-        category.setName(categoryForm.getName());
-        category.setDescription(categoryForm.getDescription());
+        categoryService.updateCategory(id, categoryForm);
 
         return "redirect:/admin/categories";
     }
 
     @GetMapping("/delete/{id}")
     public String deleteCategory(@PathVariable Long id) {
-        categoryRepository.deleteById(id);;
+        categoryService.deleteCategory(id);
 
         return "redirect:/admin/categories";
     }
